@@ -112,5 +112,5 @@ a,b=os.environ.get("MAKEFUN_INPUT_DIR","/input"),os.environ.get("MAKEFUN_OUTPUT_
 os.makedirs(b,exist_ok=True)
 for f in sorted(os.listdir(a)):
 	if f.endswith(".in"):
-		with open(f"{a}/{f}") as fh:d=json.load(fh)
-		with open(f"{b}/{f[:-3]}.out","w") as oh:json.dump(dict(zip(("label","onset_time"),solve(d["timestamps"],d["values"]))),oh)
+		with open(f"{a}/{f}",encoding="utf-8") as fh:d=json.load(fh)
+		with open(f"{b}/{f[:-3]}.out","w",encoding="utf-8") as oh:json.dump(dict(zip(("label","onset_time"),solve(d["timestamps"],d["values"]))),oh)
