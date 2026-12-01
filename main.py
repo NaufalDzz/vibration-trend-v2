@@ -110,7 +110,7 @@ def solve(T,y):
 	return"no_change",None
 a,b=os.environ.get("MAKEFUN_INPUT_DIR","/input"),os.environ.get("MAKEFUN_OUTPUT_DIR","/output")
 os.makedirs(b,exist_ok=True)
-for f in os.listdir(a):
+for f in sorted(os.listdir(a)):
 	if f.endswith(".in"):
-		d=json.load(open(a+"/"+f))
-		json.dump(dict(zip(("label","onset_time"),solve(d["timestamps"],d["values"]))),open(b+"/"+f[:-3]+".out","w"))
+		with open(f"{a}/{f}") as fh:d=json.load(fh)
+		with open(f"{b}/{f[:-3]}.out","w") as oh:json.dump(dict(zip(("label","onset_time"),solve(d["timestamps"],d["values"]))),oh)
